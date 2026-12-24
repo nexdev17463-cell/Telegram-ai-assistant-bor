@@ -1,6 +1,6 @@
 python-telegram-bot>=21,<23
 Telethon>=1.36,<2
-PyTgCalls>=2.0,<3
+py-tgcalls[telethon]>=2,<3
 python-dotenv>=1,<2
 aiosqlite>=0.20,<1
 pypdf>=5,<7
