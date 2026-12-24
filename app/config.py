@@ -18,7 +18,8 @@ class Settings:
 
 
 def load_settings() -> Settings:
-    load_dotenv()
+    # Explicit path avoids dotenv frame-stack discovery in test/runner contexts.
+    load_dotenv(dotenv_path=".env", override=False)
     required = ("BOT_TOKEN", "API_ID", "API_HASH", "SESSION_STRING", "ADMIN_ID")
     missing = [key for key in required if not os.getenv(key, "").strip()]
     if missing:
