@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 import os
 
+from dotenv import load_dotenv
+
 
 class ConfigurationError(ValueError):
     """Raised when required runtime configuration is missing or invalid."""
@@ -16,6 +18,7 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    load_dotenv()
     required = ("BOT_TOKEN", "API_ID", "API_HASH", "SESSION_STRING", "ADMIN_ID")
     missing = [key for key in required if not os.getenv(key, "").strip()]
     if missing:
