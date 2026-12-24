@@ -1,16 +1,23 @@
-from app.config import load_settings, ConfigurationError
+import logging
+
+from app.bot.application import build_application
+from app.config import ConfigurationError, load_settings
 
 
 def main() -> int:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    )
     try:
         settings = load_settings()
     except ConfigurationError as exc:
-        print(f"Configuration error: {exc}")
+        logging.error("Configuration error: %s", exc)
         return 2
 
-    print("Story Voice Assistant configuration loaded.")
-    print(f"Admin ID configured: {settings.admin_id}")
-    print("Telegram runtime integration is the next implementation milestone.")
+    application = build_application(settings.bot_token, settings)
+    logging.info("Story Voice Assistant starting. Admin ID: %s", settings.admin_id)
+    application.run_polling(allowed_updates=["message", "callback_query"])
     return 0
 
 
